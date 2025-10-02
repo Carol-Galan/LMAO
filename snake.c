@@ -4,20 +4,20 @@
 #include <stdlib.h>
 
 //Definiciones y declaraciones globales
-struct nodo{  
+typedef struct tipoNodo{  
     int i;
     int j;
-    struct nodo *sig;
-}nodo;
+    struct tipoNodo *sig;
+}tipoNodo;
 
-struct tipoSerpiente{
-    struct nodo* cabeza;
-    struct nodo* ultimo;
-};
+typedef struct tipoSerpiente{
+    struct tipoNodo* cabeza;
+    struct tipoNodo* ultimo;
+}tipoSerpiente;
 
-struct tipoSerpiente S;
-struct nodo* temp;
-struct nodo* siguiente;
+tipoSerpiente S;
+tipoNodo* temp;
+tipoNodo* siguiente;
 int cantCuerpo;
 
 char manzana = '*';
@@ -25,8 +25,8 @@ char manzana = '*';
 //Funciones
 void iniciarMapa (char);
 void mostrarMapa (char);
-void moverse (struct tipoSerpiente, char [][], int, int);
-int generarManzana (char* [], int);
+void moverse (struct tipoSerpiente S, char mapa [21][23], int mov, int cantCuerpo);
+int generarManzana (char[], int);
 
 //------------------------------------------------------------------------------------------------------MAIN
 int main (){
@@ -40,9 +40,10 @@ int main (){
     int posI, posJ; //Coordenadas de la siguiente casilla
     char sigPosChar; //Contenido de la siguiente casilla
     char *posicionesLibres [289]; //Array de punteros a cada casilla del tablero (de mapa) jugable
+    tipoNodo nodo;
 
 
-    //Iniciación de cosas
+    //Iniciaci�n de cosas
     for(i=2; i<19; i++){
     	for(j=3; j<20; j++){
     		posicionesLibres [k] = &mapa[i][j];
@@ -101,7 +102,8 @@ int main (){
     
     //Comienzo del juego
     while(1){
-        //Añadir que se empieze cuando se pulse una tecla
+        //A�adir que se empieze cuando se pulse una tecla
+        //A�adir pantalla de inicio y fin
         //Pedir movimiento
         sleep(0.5);
         entrada = _getch();
@@ -120,7 +122,7 @@ int main (){
                 moverse (S, mapa, mov, cantCuerpo);
             }else if(sigPosChar == manzana){
                 moverse (S, mapa, mov, cantCuerpo);
-                cantCuerpo = generarManzana (&posicionesLibres, cantCuerpo);
+                cantCuerpo = generarManzana (posicionesLibres, cantCuerpo);
             }else{
                 //choca (pierde)
             }
@@ -131,7 +133,7 @@ int main (){
                 moverse (S, mapa, mov, cantCuerpo);            
             }else if(sigPosChar == manzana){
                 moverse (S, mapa, mov, cantCuerpo);
-                cantCuerpo = generarManzana (&posicionesLibres, cantCuerpo);
+                cantCuerpo = generarManzana (posicionesLibres, cantCuerpo);
             }else{
                 //choca (pierde)
             }
@@ -142,7 +144,7 @@ int main (){
                 moverse (S, mapa, mov, cantCuerpo);
             }else if(sigPosChar == manzana){
                 moverse (S, mapa, mov, cantCuerpo);
-                cantCuerpo = generarManzana (&posicionesLibres, cantCuerpo);
+                cantCuerpo = generarManzana (posicionesLibres, cantCuerpo);
             }else{
                 //choca (pierde)
             }
@@ -153,13 +155,13 @@ int main (){
                 moverse (S, mapa, mov, cantCuerpo);
             }else if(sigPosChar == manzana){
                 moverse (S, mapa, mov, cantCuerpo);
-                cantCuerpo = generarManzana (&posicionesLibres, cantCuerpo);
+                cantCuerpo = generarManzana (posicionesLibres, cantCuerpo);
             }else{
                 //choca (pierde)
             }
             break;
         default:
-            moverse (S, mapa [21][23], mov, cantCuerpo);
+            moverse (S, mapa, mov, cantCuerpo);
             break;
         }   
 
@@ -180,7 +182,7 @@ int main (){
 }
 
 //Generar manzana
-int generarManzana (char * pL [289], int cantCuerpo){
+int generarManzana (char pL [289], int cantCuerpo){
     int i, j;
     j=(rand() % 290);
     for (i=0; i<10; i++){
@@ -202,7 +204,7 @@ int generarManzana (char * pL [289], int cantCuerpo){
     return;
 }
 //Moverse
-void moverse (struct tipoSerpiente S, char mapa [21][23], int mov /*8, 4, 6, 2*/, int cantCuerpo){
+void moverse (struct tipoSerpiente S, char mapa [21][23], int mov, int cantCuerpo){
     if (cantCuerpo==0){
         switch (mov){
         case 8:
@@ -313,11 +315,12 @@ void mostrarMapa (char mapa){
 int main() {
     char ch;
     while (!_kbhit()) { // Espera a que se presione una tecla
-        // Puedes hacer otras cosas aquí mientras no se presiona nada
+        // Puedes hacer otras cosas aqu� mientras no se presiona nada
     }
         //vamos a sustituir el while por sleep(<segundos>)
-    ch = _getch(); // Lee el carácter sin esperar Enter
+    ch = _getch(); // Lee el car�cter sin esperar Enter
     printf("\nHas presionado: %c\n", ch);
     return 0;
 }
 */
+

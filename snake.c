@@ -18,7 +18,7 @@ typedef struct tipoSerpiente{
 tipoSerpiente S;
 tipoNodo* temp;
 tipoNodo* siguiente;
-int cantCuerpo;
+int cantCuerpo=0;
 
 char manzana = '*';
 
@@ -26,7 +26,7 @@ char manzana = '*';
 void iniciarMapa (char);
 void mostrarMapa (char);
 void moverse (struct tipoSerpiente S, char mapa [21][23], int mov, int cantCuerpo);
-int generarManzana (char[], int);
+int generarManzana (char**, int);
 
 //------------------------------------------------------------------------------------------------------MAIN
 int main (){
@@ -35,12 +35,13 @@ int main (){
     int i, j, k = 0; //Bucles
     char mapa [21][23]; //Matriz del mapa
     char *mapaP; //Puntero a la matriz
-    int mov; //Movimiento en int
+    int mov=6; //Movimiento en int
     char entrada; //Movimiento en char
     int posI, posJ; //Coordenadas de la siguiente casilla
     char sigPosChar; //Contenido de la siguiente casilla
     char *posicionesLibres [289]; //Array de punteros a cada casilla del tablero (de mapa) jugable
     tipoNodo nodo;
+    int hasPerdido = 0;
 
 
     //Iniciaci�n de cosas
@@ -101,15 +102,16 @@ int main (){
     }
     
     //Comienzo del juego
-    while(1){
+    while(hasPerdido == 0){
         //A�adir que se empieze cuando se pulse una tecla
         //A�adir pantalla de inicio y fin
         //Pedir movimiento
-        sleep(0.5);
+        usleep(1);
         entrada = _getch();
-        if ((int)entrada == 8 || (int)entrada == 4 || (int)entrada == 2 || (int)entrada == 6){
-            mov = (int)entrada;    
+        if (entrada == 50 || entrada == 54 || entrada == 52 || entrada == 56){
+            mov = entrada-48;    
         }
+        printf("%d", mov);
 
         //Se calcula la siguiente casilla
         posI = S.cabeza->i;
@@ -182,19 +184,19 @@ int main (){
 }
 
 //Generar manzana
-int generarManzana (char pL [289], int cantCuerpo){
+int generarManzana (char **pL, int cantCuerpo){
     int i, j;
-    j=(rand() % 290);
+    j=(rand() % 289);
     for (i=0; i<10; i++){
-        if(pL[j]==' '){
-            pL[j]=manzana;
+        if(*pL[j]==' '){
+            *pL[j]=manzana;
             cantCuerpo++;
             return cantCuerpo;
         }
     }
     for (i=0; i<289; i++){
-        if(pL[i]==' '){
-            pL[i]=manzana;
+        if(*pL[i]==' '){
+            *pL[i]=manzana;
             cantCuerpo++;
             return cantCuerpo;
         }
@@ -209,8 +211,8 @@ void moverse (struct tipoSerpiente S, char mapa [21][23], int mov, int cantCuerp
         switch (mov){
         case 8:
             mapa[S.cabeza->i][S.cabeza->j]=' ';
-            mapa[S.cabeza->i+1][S.cabeza->j]='o';
-            S.cabeza->i++;
+            mapa[S.cabeza->i-1][S.cabeza->j]='o';
+            S.cabeza->i--;
             break;
         case 6:
             mapa[S.cabeza->i][S.cabeza->j]=' ';
@@ -224,8 +226,8 @@ void moverse (struct tipoSerpiente S, char mapa [21][23], int mov, int cantCuerp
             break;
         case 2:
             mapa[S.cabeza->i][S.cabeza->j]=' ';
-            mapa[S.cabeza->i-1][S.cabeza->j]='o';
-            S.cabeza->i--;
+            mapa[S.cabeza->i+1][S.cabeza->j]='o';
+            S.cabeza->i++;
             break;
         default:
         //error
@@ -244,7 +246,7 @@ void moverse (struct tipoSerpiente S, char mapa [21][23], int mov, int cantCuerp
         mapa[temp->i][temp->j]=(char)CUERPO;
         switch(mov){
             case 8:
-                temp->i++;
+                temp->i--;
                 mapa[temp->i][temp->j]='o';
                 break;
             case 6:
@@ -256,7 +258,7 @@ void moverse (struct tipoSerpiente S, char mapa [21][23], int mov, int cantCuerp
                 mapa[temp->i][temp->j]='o';
                 break;
             case 2:
-                temp->i--;
+                temp->i++;
                 mapa[temp->i][temp->j]='o';
                 break;
             default:
